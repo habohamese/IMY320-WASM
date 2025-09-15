@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # WebAssembly Calculator Tutorial
 
 A comprehensive tutorial demonstrating how to create a calculator application using C++ and WebAssembly (WASM). This project serves as a practical introduction to WebAssembly development for 2nd-year computer science students.
@@ -150,3 +151,6 @@ This project is created for educational purposes as part of the IMY 320 course. 
 ## Author
 
 Created as part of the IMY 320 Written Research assignment, demonstrating practical WebAssembly development skills.
+=======
+# IMY320-WASM
+>>>>>>> 64e1ad8c2a37891731882497d48acff397660e83
