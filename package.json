@@ -1,0 +1,25 @@
+{
+  "name": "wasm-calculator-tutorial",
+  "version": "1.0.0",
+  "description": "A WebAssembly calculator tutorial demonstrating C++ to WASM compilation",
+  "main": "www/index.html",
+  "scripts": {
+    "build": "emcc src/calculator.cpp -o www/calculator.js --bind -s WASM=1 -s EXPORT_ES6=1 -s MODULARIZE=1 -s EXPORT_NAME=\"Calculator\" -s ALLOW_MEMORY_GROWTH=1",
+    "serve": "cd www && python -m http.server 8000",
+    "serve-node": "cd www && npx serve",
+    "clean": "rm -f www/calculator.js www/calculator.wasm"
+  },
+  "keywords": [
+    "webassembly",
+    "wasm",
+    "emscripten",
+    "c++",
+    "calculator",
+    "tutorial"
+  ],
+  "author": "IMY 320 Student",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.0.0"
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>WASM Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 50px auto; }
+        .calculator { border: 1px solid #ccc; padding: 20px; border-radius: 10px; }
+        input { width: 80px; margin: 5px; padding: 5px; }
+        button { margin: 5px; padding: 10px 15px; cursor: pointer; }
+        .result { background: #f0f0f0; padding: 10px; margin: 10px 0; font-weight: bold; }
+        .memory { background: #e6f3ff; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2>WASM Calculator</h2>
+        
+        <div>
+            <input type="number" id="num1" placeholder="Number 1" value="10">
+            <input type="number" id="num2" placeholder="Number 2" value="5">
+        </div>
+        
+        <div>
+            <button onclick="calculate('add')">Add</button>
+            <button onclick="calculate('subtract')">Subtract</button>
+            <button onclick="calculate('multiply')">Multiply</button>
+            <button onclick="calculate('divide')">Divide</button>
+            <button onclick="calculate('power')">Power</button>
+        </div>
+        
+        <div>
+            <input type="number" id="factNum" placeholder="Factorial number" value="5">
+            <button onclick="calculateFactorial()">Factorial</button>
+        </div>
+        
+        <div class="result">Result: <span id="result">0</span></div>
+        <div class="memory">Memory: <span id="memory">0</span></div>
+        
+        <button onclick="clearMemory()">Clear Memory</button>
+    </div>
+
+    <script type="module">
+        import Calculator from './calculator.js';
+
+        let calculator;
+        let calculatorInstance;
+
+        async function init() {
+            calculator = await Calculator();
+            calculatorInstance = new calculator.Calculator();
+            updateMemoryDisplay();
+            console.log('Calculator WASM module loaded successfully');
+        }
+
+        window.calculate = function(operation) {
+            const num1 = parseFloat(document.getElementById('num1').value) || 0;
+            const num2 = parseFloat(document.getElementById('num2').value) || 0;
+            
+            let result;
+            switch(operation) {
+                case 'add': result = calculatorInstance.add(num1, num2); break;
+                case 'subtract': result = calculatorInstance.subtract(num1, num2); break;
+                case 'multiply': result = calculatorInstance.multiply(num1, num2); break;
+                case 'divide': result = calculatorInstance.divide(num1, num2); break;
+                case 'power': result = calculatorInstance.power(num1, num2); break;
+            }
+            
+            document.getElementById('result').textContent = isNaN(result) ? 'Error' : result;
+            updateMemoryDisplay();
+        }
+
+        window.calculateFactorial = function() {
+            const num = parseInt(document.getElementById('factNum').value) || 0;
+            const result = calculator.factorial(num);
+            document.getElementById('result').textContent = isNaN(result) ? 'Error' : result;
+        }
+
+        window.clearMemory = function() {
+            calculatorInstance.clearMemory();
+            updateMemoryDisplay();
+        }
+
+        function updateMemoryDisplay() {
+            document.getElementById('memory').textContent = calculatorInstance.getMemory();
+        }
+
+        // Initialise when page loads
+        init().catch(console.error);
+    </script>
+</body>
+</html>
